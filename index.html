@@ -695,6 +695,26 @@ footer {
   .footer-inner { grid-template-columns: 1fr; }
 }
 
+
+/* ── Form inputs ───────────────────────────────────────────── */
+.form-inp {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.form-inp:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+}
+.form-inp::placeholder { color: var(--muted); }
+
 /* Back to top */
 .back-top {
   position: fixed; bottom: 2rem; right: 2rem;
@@ -747,11 +767,11 @@ footer {
     <a class="nav-link" href="#business">Business</a>
     <a class="nav-link" href="#search">Search</a>
     <a class="nav-link" href="#image">Image</a>
-    <a class="nav-link" href="#pricing">Pro</a>
+    <a class="nav-link" href="#contact">Get Listed</a>
   </div>
   <div class="nav-right">
-    <button class="btn-ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">List Your AI</button>
-    <button class="btn-pro" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">⭐ Go Pro ₹299/mo</button>
+    <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">List Your AI</button>
+    <button class="btn-pro" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">✉️ Get Listed Free</button>
   </div>
 </nav>
 
@@ -803,7 +823,7 @@ footer {
     <div class="ad-content">
       <strong>🚀 List Your AI Tool on AI Universe</strong> — Reach 50,000+ Indian developers, founders & professionals looking for the best AI tools every month.
     </div>
-    <button class="ad-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Get Featured →</button>
+    <button class="ad-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Featured →</button>
   </div>
 </div>
 
@@ -908,7 +928,7 @@ footer {
       <h3>Want to be featured at the top of a category?</h3>
       <p>Sponsored placements get 10x more clicks. Your AI tool seen by India's fastest-growing tech community.</p>
     </div>
-    <button class="ad-card-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Packages →</button>
+    <button class="ad-card-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Listed →</button>
   </div>
 
   <!-- 2. CODING -->
@@ -1626,77 +1646,157 @@ footer {
     </div>
   </div>
 
-  <!-- ── PREMIUM / PRICING SECTION ───────────────────────────── -->
-  <div class="premium-section" id="pricing">
-    <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.25);border-radius:100px;padding:0.3rem 1rem;margin-bottom:1.5rem;">
-      <span style="color:var(--gold);font-size:0.75rem;font-family:'DM Mono',monospace;letter-spacing:0.1em;">⭐ MONETISE WITH AI UNIVERSE</span>
-    </div>
-    <h2>List Your AI Tool. Grow Your Users.</h2>
-    <p>Reach 50,000+ Indian developers, startup founders, content creators and professionals who visit AI Universe every month to discover their next favourite AI tool.</p>
+  <!-- CONTACT / LIST YOUR AI SECTION -->
+  <div id="contact" style="margin:4rem 0;">
 
-    <div class="pricing-grid">
-
-      <div class="price-card">
-        <div class="price-tier">Starter</div>
-        <div class="price-amount">₹0<sub>/mo</sub></div>
-        <div class="price-period">Free listing forever</div>
-        <ul class="price-features">
-          <li>Basic listing in directory</li>
-          <li>Category placement</li>
-          <li>Direct link to your tool</li>
-          <li>Mobile responsive card</li>
-        </ul>
-        <button class="price-btn price-btn-outline" style="border:1px solid var(--border)">Submit Free Tool</button>
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.25);border-radius:100px;padding:0.35rem 1.1rem;margin-bottom:1.25rem;">
+        <span style="color:var(--accent);font-size:0.72rem;font-family:'DM Mono',monospace;letter-spacing:0.1em;">GET LISTED</span>
       </div>
-
-      <div class="price-card popular">
-        <div class="popular-badge">⭐ Most Popular</div>
-        <div class="price-tier">Featured</div>
-        <div class="price-amount">₹2,999<sub>/mo</sub></div>
-        <div class="price-period">~$36 USD · Cancel anytime</div>
-        <ul class="price-features">
-          <li>Top of category placement</li>
-          <li>"Featured" gold badge</li>
-          <li>Homepage spotlight rotation</li>
-          <li>Newsletter mention (25K subscribers)</li>
-          <li>Analytics dashboard</li>
-          <li>Priority support</li>
-        </ul>
-        <button class="price-btn price-btn-primary">Get Featured →</button>
-      </div>
-
-      <div class="price-card">
-        <div class="price-tier">Pro Sponsor</div>
-        <div class="price-amount">₹9,999<sub>/mo</sub></div>
-        <div class="price-period">~$120 USD · Full brand visibility</div>
-        <ul class="price-features">
-          <li>Everything in Featured</li>
-          <li>Category banner ad</li>
-          <li>Hero section promotion</li>
-          <li>Social media posts (3/mo)</li>
-          <li>Dedicated blog post review</li>
-          <li>API integration badge</li>
-          <li>Custom landing page</li>
-        </ul>
-        <button class="price-btn price-btn-outline" style="border:1px solid var(--accent);color:var(--accent)">Contact Sales</button>
-      </div>
-
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:var(--light);letter-spacing:-0.02em;margin-bottom:1rem;">Want Your AI Tool<br>Featured Here?</h2>
+      <p style="color:var(--muted);max-width:52ch;margin:0 auto;font-size:1rem;line-height:1.7;">AI Universe is the go-to directory for developers, founders and professionals discovering AI tools. Get your product in front of the right audience — fill in the form and we will add you to the right category within 48 hours.</p>
     </div>
 
-    <p style="margin-top:2rem;font-size:0.8rem;color:var(--muted);">
-      💳 Pay via Razorpay, UPI, Net Banking, Credit/Debit Card &nbsp;·&nbsp; GST invoice provided &nbsp;·&nbsp; ✉️ ads@aiuniverse.in
-    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='rgba(108,99,255,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem;">&#127919;</div>
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.95rem;color:var(--light);margin-bottom:0.4rem;">Category Placement</h4>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Your tool listed in the most relevant category with a direct link, icon and description.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='rgba(108,99,255,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem;">&#11088;</div>
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.95rem;color:var(--light);margin-bottom:0.4rem;">Featured Badge</h4>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Stand out with a Featured or Sponsored badge that puts your tool at the top of its category.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='rgba(108,99,255,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem;">&#127758;</div>
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.95rem;color:var(--light);margin-bottom:0.4rem;">Global Reach</h4>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Reach developers, startups and professionals across India and worldwide every single day.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='rgba(108,99,255,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem;">&#128640;</div>
+        <h4 style="font-family:'Syne',sans-serif;font-size:0.95rem;color:var(--light);margin-bottom:0.4rem;">48-Hour Turnaround</h4>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">We review and add every approved tool within 48 hours of receiving your submission.</p>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3rem;max-width:860px;margin:0 auto;">
+      <div id="formContent">
+        <div style="margin-bottom:2rem;">
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.4rem;color:var(--light);margin-bottom:0.5rem;">Submit Your AI Tool</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">Fill in the details below and our team will get back to you within 24 to 48 hours.</p>
+        </div>
+
+        <form onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Company / Tool Name *</label>
+              <input type="text" placeholder="e.g. Acme AI" required class="form-inp">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Your Name *</label>
+              <input type="text" placeholder="e.g. Rahul Sharma" required class="form-inp">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Work Email *</label>
+              <input type="email" placeholder="you@company.com" required class="form-inp">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Tool Website URL *</label>
+              <input type="url" placeholder="https://yourtool.ai" required class="form-inp">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Category *</label>
+              <select required class="form-inp" style="cursor:pointer;">
+                <option value="" disabled selected>Select a category...</option>
+                <option>General Chat AI</option>
+                <option>Coding and Developer AI</option>
+                <option>Creative Writing and Content</option>
+                <option>Image Generation AI</option>
+                <option>AI-Powered Search</option>
+                <option>Business and Productivity AI</option>
+                <option>Video Generation and Editing</option>
+                <option>Audio, Voice and Music AI</option>
+                <option>Productivity and Automation</option>
+                <option>Research and Knowledge AI</option>
+                <option>Avatar and Companion AI</option>
+                <option>Developer APIs and Platforms</option>
+                <option>Suggest a New Category</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Listing Type</label>
+              <select class="form-inp" style="cursor:pointer;">
+                <option>Standard Listing</option>
+                <option>Featured Listing (Top of Category)</option>
+                <option>Sponsored Listing (Homepage + Category)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">One-Line Description * (max 120 characters)</label>
+            <input type="text" placeholder="e.g. AI-powered code review tool that catches bugs before they reach production." maxlength="120" required class="form-inp">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Pricing Model *</label>
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--text);"><input type="radio" name="pricing" value="free" style="accent-color:var(--accent);"> Free</label>
+              <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--text);"><input type="radio" name="pricing" value="freemium" checked style="accent-color:var(--accent);"> Freemium</label>
+              <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--text);"><input type="radio" name="pricing" value="paid" style="accent-color:var(--accent);"> Paid</label>
+              <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--text);"><input type="radio" name="pricing" value="open-source" style="accent-color:var(--accent);"> Open Source</label>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <label style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;">Anything Else We Should Know?</label>
+            <textarea placeholder="Tell us what makes your AI tool unique, any special features, or why it belongs in this directory..." rows="4" class="form-inp" style="resize:vertical;"></textarea>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--border);">
+            <p style="font-size:0.78rem;color:var(--muted);">&#128274; We review all submissions manually. No spam. Your email is never shared.</p>
+            <button type="submit" style="padding:0.85rem 2.25rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:none;border-radius:10px;font-size:0.92rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity='0.88';this.style.transform='translateY(-2px)'" onmouseout="this.style.opacity='1';this.style.transform=''">Send Submission &#8594;</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="successMsg" style="display:none;text-align:center;padding:3rem 1rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;">&#127881;</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.4rem;color:var(--light);margin-bottom:0.75rem;">Submission Received!</h3>
+        <p style="color:var(--muted);max-width:44ch;margin:0 auto;">Thanks! Our team will review your AI tool and get back to you within 48 hours.</p>
+      </div>
+    </div>
+
+    <!-- Direct contact strip -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:2rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;max-width:860px;margin-left:auto;margin-right:auto;">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:1.5rem;">&#9993;&#65039;</span>
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">General Enquiries</div>
+          <a href="mailto:hello@aiuniverse.in" style="color:var(--accent);text-decoration:none;font-size:0.9rem;">hello@aiuniverse.in</a>
+        </div>
+      </div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:1.5rem;">&#128188;</span>
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">Partnerships</div>
+          <a href="mailto:partnerships@aiuniverse.in" style="color:var(--accent);text-decoration:none;font-size:0.9rem;">partnerships@aiuniverse.in</a>
+        </div>
+      </div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:1.5rem;">&#9889;</span>
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.2rem;">Response Time</div>
+          <span style="color:var(--accent2);font-size:0.9rem;">Within 24 to 48 hours</span>
+        </div>
+      </div>
+    </div>
+
   </div>
-
-  <!-- INDIAN HOSTING INFO BOX -->
-  <div style="background:linear-gradient(135deg,rgba(255,153,51,0.06),rgba(19,136,8,0.06));border:1px solid rgba(255,153,51,0.15);border-radius:16px;padding:2rem;margin:2rem 0;display:flex;gap:2rem;align-items:center;">
-    <div style="font-size:3rem;flex-shrink:0;">🇮🇳</div>
-    <div>
-      <h3 style="font-family:'Syne',sans-serif;color:var(--light);margin-bottom:0.5rem;">Proudly Hosted in India</h3>
-      <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">AI Universe is hosted on <strong style="color:var(--text)">AWS Mumbai (ap-south-1)</strong> for ultra-low latency across India. Data stays in India — compliant with IT Act and DPDP Act 2023. CDN via Cloudflare India PoPs for blazing fast load times across Tier 1 and Tier 2 cities.</p>
-    </div>
-  </div>
-
 </main>
 
 <!-- FOOTER -->
@@ -1727,12 +1827,12 @@ footer {
       <a href="#developer">Developer APIs</a>
     </div>
     <div class="footer-col">
-      <h4>Advertise</h4>
-      <a href="#pricing">List Your Tool</a>
-      <a href="#pricing">Featured Placement</a>
-      <a href="#pricing">Sponsorships</a>
-      <a href="mailto:ads@aiuniverse.in">ads@aiuniverse.in</a>
-      <a href="mailto:hello@aiuniverse.in">hello@aiuniverse.in</a>
+      <h4>Get Listed</h4>
+      <a href="#contact">Submit Your Tool</a>
+      <a href="#contact">Featured Placement</a>
+      <a href="#contact">Sponsorships</a>
+      <a href="/cdn-cgi/l/email-protection#1b7a7f685b7a726e75726d7e69687e357275"><span class="__cf_email__" data-cfemail="2a4b4e596a4b435f44435c4f58594f044344">[email&#160;protected]</span></a>
+      <a href="/cdn-cgi/l/email-protection#2c44494040436c4d455942455a495e5f49024542"><span class="__cf_email__" data-cfemail="0d65686161624d6c647863647b687f7e68236463">[email&#160;protected]</span></a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -1749,7 +1849,7 @@ footer {
 <!-- Back to top -->
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── Counter animation ────────────────────────────────────────
 function animateCounter(el, target, suffix='') {
   let start = 0;
@@ -1767,6 +1867,12 @@ window.addEventListener('load', () => {
 });
 
 // ── Search filter ────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
 function filterTools(query) {
   query = query.toLowerCase().trim();
   const cards = document.querySelectorAll('.tool-card');
@@ -1833,18 +1939,4 @@ document.querySelectorAll('.category-section').forEach(el => {
   observer.observe(el);
 });
 
-// ── Active nav link on scroll ────────────────────────────────
-const sections = document.querySelectorAll('.category-section');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-  });
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
-  });
-});
-</script>
-
-</body>
-</html>
+// ── Active nav link on scroll ─────�
