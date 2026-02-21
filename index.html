@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Universe — The Complete AI Tools Directory</title>
+<meta name="description" content="Discover every AI chatbot, tool and agent in one place. Curated, categorized and free to explore.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:        #07080f;
+  --surface:   #0e0f1a;
+  --card:      #13141f;
+  --card-h:    #181926;
+  --border:    rgba(255,255,255,0.07);
+  --border-h:  rgba(255,255,255,0.15);
+  --accent:    #6c63ff;
+  --accent2:   #00d4aa;
+  --accent3:   #ff6b6b;
+  --gold:      #f0c040;
+  --text:      #e2e0f0;
+  --muted:     #6b6880;
+  --light:     #f4f3ff;
+  --premium:   linear-gradient(135deg, #f0c040, #ff8c42);
+  --pro-badge: linear-gradient(135deg, #6c63ff, #00d4aa);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Noise texture overlay ─────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.5;
+}
+
+/* ── NAV ───────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 64px;
+  background: rgba(7,8,15,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.nav-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--light);
+  letter-spacing: -0.02em;
+}
+.nav-logo-text span { color: var(--accent); }
+
+.nav-center {
+  display: flex; gap: 0.25rem;
+}
+.nav-link {
+  padding: 0.4rem 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+.nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+.nav-right { display: flex; align-items: center; gap: 0.75rem; }
+
+.btn-pro {
+  padding: 0.45rem 1.25rem;
+  background: var(--premium);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-pro:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-ghost {
+  padding: 0.45rem 1.1rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 7rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(108,99,255,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(0,212,170,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(255,107,107,0.08) 0%, transparent 50%);
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: orbFloat 8s ease-in-out infinite;
+  opacity: 0.4;
+}
+.orb1 { width:400px;height:400px;background:rgba(108,99,255,0.3);top:-100px;left:-100px;animation-delay:0s; }
+.orb2 { width:300px;height:300px;background:rgba(0,212,170,0.2);bottom:-50px;right:-50px;animation-delay:3s; }
+.orb3 { width:200px;height:200px;background:rgba(240,192,64,0.15);top:50%;left:60%;animation-delay:5s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-20px) scale(1.05); }
+  66% { transform: translate(-20px,15px) scale(0.95); }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  background: rgba(108,99,255,0.12);
+  border: 1px solid rgba(108,99,255,0.3);
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--accent2);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--light);
+  margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0 auto 3rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+/* Stats row */
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center;
+  margin-bottom: 3.5rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--light);
+  display: block;
+  line-height: 1;
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+
+/* Search */
+.search-wrap {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 600px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+.search-box {
+  width: 100%;
+  padding: 1rem 1.5rem 1rem 3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+.search-icon {
+  position: absolute; left: 1rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted); font-size: 1rem;
+  pointer-events: none;
+}
+.search-count {
+  position: absolute; right: 1rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* ── AD BANNER (Top) ───────────────────────────────────────── */
+.ad-banner {
+  background: linear-gradient(135deg, rgba(240,192,64,0.08), rgba(255,140,66,0.08));
+  border: 1px solid rgba(240,192,64,0.2);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 2rem auto;
+  max-width: 1200px;
+  gap: 1rem;
+}
+.ad-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.ad-content { font-size: 0.9rem; color: var(--text); }
+.ad-content strong { color: var(--gold); }
+.ad-cta {
+  padding: 0.5rem 1.25rem;
+  background: var(--premium);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── MAIN LAYOUT ───────────────────────────────────────────── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* Category filter pills */
+.filter-bar {
+  display: flex; gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 64px; z-index: 50;
+  background: rgba(7,8,15,0.95);
+  backdrop-filter: blur(20px);
+}
+.filter-pill {
+  padding: 0.45rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 0.4rem;
+  white-space: nowrap;
+}
+.filter-pill:hover { border-color: var(--accent); color: var(--text); }
+.filter-pill.active {
+  background: rgba(108,99,255,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pill-count {
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  padding: 0 0.4rem;
+  font-size: 0.65rem;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── CATEGORY SECTION ──────────────────────────────────────── */
+.category-section {
+  margin-bottom: 4rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.cat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.cat-title-wrap { display: flex; align-items: center; gap: 1rem; }
+.cat-emoji { font-size: 1.5rem; }
+.cat-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--light);
+}
+.cat-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+.cat-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+}
+
+/* ── AI TOOL CARDS ─────────────────────────────────────────── */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.tool-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-decoration: none;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.tool-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(108,99,255,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tool-card:hover {
+  background: var(--card-h);
+  border-color: var(--border-h);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(108,99,255,0.1);
+}
+.tool-card:hover::before { opacity: 1; }
+
+/* Featured / Sponsored card */
+.tool-card.featured {
+  border-color: rgba(240,192,64,0.3);
+  background: linear-gradient(135deg, rgba(240,192,64,0.05), var(--card));
+}
+.tool-card.featured:hover { border-color: rgba(240,192,64,0.5); }
+
+.tool-card.sponsored {
+  border-color: rgba(108,99,255,0.3);
+  background: linear-gradient(135deg, rgba(108,99,255,0.06), var(--card));
+}
+
+/* Card badges */
+.card-badges {
+  position: absolute; top: 1rem; right: 1rem;
+  display: flex; gap: 0.3rem; flex-wrap: wrap; justify-content: flex-end;
+}
+.badge {
+  font-size: 0.6rem;
+  font-family: 'DM Mono', monospace;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.badge-free    { background: rgba(0,212,170,0.15); color: var(--accent2); border: 1px solid rgba(0,212,170,0.25); }
+.badge-paid    { background: rgba(255,107,107,0.12); color: #ff8888; border: 1px solid rgba(255,107,107,0.2); }
+.badge-freemium{ background: rgba(240,192,64,0.12); color: var(--gold); border: 1px solid rgba(240,192,64,0.25); }
+.badge-hot     { background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); }
+.badge-new     { background: rgba(108,99,255,0.15); color: var(--accent); border: 1px solid rgba(108,99,255,0.3); }
+.badge-sponsored { background: rgba(240,192,64,0.12); color: var(--gold); border: 1px solid rgba(240,192,64,0.25); }
+
+/* Card icon */
+.tool-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+
+.tool-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--light);
+  margin-bottom: 0.4rem;
+  position: relative; z-index: 1;
+}
+.tool-tagline {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+  position: relative; z-index: 1;
+  margin-bottom: 1.25rem;
+}
+.tool-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 1;
+}
+.tool-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.tool-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+.tool-arrow {
+  width: 28px; height: 28px;
+  background: rgba(108,99,255,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.tool-card:hover .tool-arrow {
+  background: var(--accent);
+  color: white;
+  transform: translate(2px, -2px);
+}
+
+/* ── SPONSORED CARD (Mid-page Ad) ──────────────────────────── */
+.ad-card {
+  background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(0,212,170,0.05));
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: 14px;
+  padding: 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  margin: 2rem 0;
+}
+.ad-card-icon { font-size: 3rem; flex-shrink: 0; }
+.ad-card-body { flex: 1; }
+.ad-card-body h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  color: var(--light);
+  margin-bottom: 0.4rem;
+}
+.ad-card-body p { font-size: 0.85rem; color: var(--muted); }
+.ad-card-cta {
+  padding: 0.6rem 1.5rem;
+  background: var(--pro-badge);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── PREMIUM SECTION ───────────────────────────────────────── */
+.premium-section {
+  background: linear-gradient(135deg, rgba(240,192,64,0.06), rgba(255,140,66,0.04));
+  border: 1px solid rgba(240,192,64,0.15);
+  border-radius: 20px;
+  padding: 3rem;
+  margin: 4rem 0;
+  text-align: center;
+}
+.premium-section h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--light);
+  margin-bottom: 0.75rem;
+}
+.premium-section p { color: var(--muted); margin-bottom: 2rem; max-width: 50ch; margin-left:auto; margin-right:auto; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: left;
+  position: relative;
+  transition: transform 0.2s;
+}
+.price-card:hover { transform: translateY(-4px); }
+.price-card.popular {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(108,99,255,0.08), var(--card));
+}
+.popular-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  font-size: 0.65rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.8rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.price-tier {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.price-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--light);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.price-amount sub { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.price-period { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.5rem; }
+.price-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+.price-features li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex; gap: 0.5rem;
+}
+.price-features li::before { content: '✓'; color: var(--accent2); flex-shrink: 0; }
+.price-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.price-btn-primary {
+  background: var(--accent);
+  color: white;
+}
+.price-btn-primary:hover { background: #5a52e0; }
+.price-btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border) !important;
+}
+.price-btn-outline:hover { border-color: var(--accent) !important; color: var(--accent); }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem 2rem;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+.footer-brand p { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; max-width: 32ch; }
+.footer-col h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--light);
+  margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.75rem; color: var(--muted);
+}
+.footer-bottom a { color: var(--muted); text-decoration: none; }
+.footer-bottom a:hover { color: var(--accent); }
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger category sections */
+.category-section:nth-child(1) { animation-delay: 0.1s; }
+.category-section:nth-child(2) { animation-delay: 0.15s; }
+.category-section:nth-child(3) { animation-delay: 0.2s; }
+.category-section:nth-child(4) { animation-delay: 0.25s; }
+.category-section:nth-child(5) { animation-delay: 0.3s; }
+.category-section:nth-child(6) { animation-delay: 0.35s; }
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-center { display: none; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-stats { gap: 2rem; }
+  .main { padding: 0 1rem 4rem; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .ad-card { flex-direction: column; text-align: center; }
+  .ad-banner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .tools-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+
+/* Back to top */
+.back-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+  transition: all 0.2s;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+}
+.back-top.visible { opacity: 1; pointer-events: all; }
+.back-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(108,99,255,0.5); }
+
+/* Tooltip */
+[data-tooltip] { position: relative; }
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.9);
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo-icon">🤖</div>
+    <span class="nav-logo-text">AI<span>Universe</span></span>
+  </a>
+  <div class="nav-center">
+    <a class="nav-link" href="#general">General</a>
+    <a class="nav-link" href="#coding">Coding</a>
+    <a class="nav-link" href="#creative">Creative</a>
+    <a class="nav-link" href="#business">Business</a>
+    <a class="nav-link" href="#search">Search</a>
+    <a class="nav-link" href="#image">Image</a>
+    <a class="nav-link" href="#pricing">Pro</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">List Your AI</button>
+    <button class="btn-pro" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">⭐ Go Pro ₹299/mo</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Updated Daily · 100+ AI Tools Curated
+  </div>
+
+  <h1>Every AI Tool<br><span class="grad">In One Place</span></h1>
+  <p class="hero-sub">The most comprehensive directory of AI chatbots, agents, and tools — categorised, reviewed, and updated daily. Find your perfect AI in seconds.</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="counter-tools">0</span>
+      <span class="stat-label">AI Tools</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12<span>+</span></span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="counter-free">0</span>
+      <span class="stat-label">Free Tools</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">Daily<span></span></span>
+      <span class="stat-label">Updates</span>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-box" type="text" id="searchInput" placeholder="Search Claude, Gemini, Midjourney…" oninput="filterTools(this.value)">
+    <span class="search-count" id="searchCount"></span>
+  </div>
+</section>
+
+<!-- TOP AD BANNER -->
+<div style="padding: 0 2rem;">
+  <div class="ad-banner">
+    <span class="ad-label">Sponsored</span>
+    <div class="ad-content">
+      <strong>🚀 List Your AI Tool on AI Universe</strong> — Reach 50,000+ Indian developers, founders & professionals looking for the best AI tools every month.
+    </div>
+    <button class="ad-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Get Featured →</button>
+  </div>
+</div>
+
+<!-- MAIN DIRECTORY -->
+<main class="main">
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-pill active" onclick="filterCat('all', this)">🌐 All <span class="pill-count" id="allCount">0</span></button>
+    <button class="filter-pill" onclick="filterCat('general', this)">💬 General Chat</button>
+    <button class="filter-pill" onclick="filterCat('coding', this)">💻 Coding</button>
+    <button class="filter-pill" onclick="filterCat('creative', this)">✍️ Creative Writing</button>
+    <button class="filter-pill" onclick="filterCat('image', this)">🎨 Image Gen</button>
+    <button class="filter-pill" onclick="filterCat('search', this)">🔎 AI Search</button>
+    <button class="filter-pill" onclick="filterCat('business', this)">💼 Business</button>
+    <button class="filter-pill" onclick="filterCat('video', this)">🎬 Video</button>
+    <button class="filter-pill" onclick="filterCat('audio', this)">🎵 Audio & Voice</button>
+    <button class="filter-pill" onclick="filterCat('productivity', this)">⚡ Productivity</button>
+    <button class="filter-pill" onclick="filterCat('research', this)">🔬 Research</button>
+    <button class="filter-pill" onclick="filterCat('avatar', this)">🧑 Avatar & Companion</button>
+    <button class="filter-pill" onclick="filterCat('developer', this)">🛠 Developer Tools</button>
+  </div>
+
+  <!-- ── CATEGORIES ──────────────────────────────────────────── -->
+
+  <!-- 1. GENERAL CHAT -->
+  <div class="category-section" id="general" data-cat="general">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">💬</span>
+        <div>
+          <div class="cat-title">General Chat AI</div>
+          <div class="cat-desc">Conversational AI for everyday questions, reasoning & analysis</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://claude.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥 Hot</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#cc785c,#b85c3a)">🌿</div>
+        <div class="tool-name">Claude</div>
+        <div class="tool-tagline">Anthropic's thoughtful AI assistant — best for nuanced reasoning, long documents, coding and safe conversations.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Reasoning</span><span class="tool-tag">Long Context</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://chat.openai.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#10a37f,#0d8a6d)">⚡</div>
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-tagline">OpenAI's flagship chatbot — the world's most popular AI for chat, writing, coding and analysis.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">GPT-4o</span><span class="tool-tag">Plugins</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://gemini.google.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#4285f4,#0f9d58)">✦</div>
+        <div class="tool-name">Gemini</div>
+        <div class="tool-tagline">Google's multimodal AI — seamlessly integrates with Google Workspace, Search and YouTube.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Multimodal</span><span class="tool-tag">Google</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://copilot.microsoft.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0078d4,#106ebe)">🪟</div>
+        <div class="tool-name">Microsoft Copilot</div>
+        <div class="tool-tagline">AI powered by GPT-4 built into Windows, Edge and Microsoft 365. Web search included.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Web Search</span><span class="tool-tag">Office</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.meta.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span><span class="badge badge-new">New</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0082fb,#00c6ff)">🌀</div>
+        <div class="tool-name">Meta AI</div>
+        <div class="tool-tagline">Llama-powered AI built into WhatsApp, Instagram and Facebook — accessible to all Indians for free.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">WhatsApp</span><span class="tool-tag">Llama</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- MID-PAGE AD -->
+  <div class="ad-card">
+    <div class="ad-card-icon">💡</div>
+    <div class="ad-card-body">
+      <h3>Want to be featured at the top of a category?</h3>
+      <p>Sponsored placements get 10x more clicks. Your AI tool seen by India's fastest-growing tech community.</p>
+    </div>
+    <button class="ad-card-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Packages →</button>
+  </div>
+
+  <!-- 2. CODING -->
+  <div class="category-section" id="coding" data-cat="coding">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">💻</span>
+        <div>
+          <div class="cat-title">Coding & Developer AI</div>
+          <div class="cat-desc">AI pair programmers, code generators and debugging assistants</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://github.com/features/copilot" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥 Hot</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1f2328,#424a53)">🐙</div>
+        <div class="tool-name">GitHub Copilot</div>
+        <div class="tool-tagline">AI pair programmer by GitHub & OpenAI. Autocompletes code in VS Code, JetBrains and more.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">VS Code</span><span class="tool-tag">Autocomplete</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://cursor.sh" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-new">New</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#000,#333)">⚡</div>
+        <div class="tool-name">Cursor</div>
+        <div class="tool-tagline">AI-first code editor built on VS Code. Chat with your entire codebase, edit with natural language.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Editor</span><span class="tool-tag">Codebase Chat</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.tabnine.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#6e40c9,#5a32a3)">🔮</div>
+        <div class="tool-name">Tabnine</div>
+        <div class="tool-tagline">Privacy-focused AI code assistant. Runs on your own servers — great for enterprise teams in India.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Privacy</span><span class="tool-tag">On-Premise</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://claude.ai/code" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span><span class="badge badge-new">New</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#cc785c,#b85c3a)">🌿</div>
+        <div class="tool-name">Claude Code</div>
+        <div class="tool-tagline">Agentic coding tool by Anthropic. Runs in terminal, edits files, runs tests and ships production code.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Agentic</span><span class="tool-tag">Terminal</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://codeium.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#09b88a,#06936e)">∞</div>
+        <div class="tool-name">Codeium</div>
+        <div class="tool-tagline">Free AI coding assistant — autocomplete, chat, search. Supports 70+ languages and 40+ editors.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Free</span><span class="tool-tag">70+ langs</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 3. CREATIVE WRITING -->
+  <div class="category-section" id="creative" data-cat="creative">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">✍️</span>
+        <div>
+          <div class="cat-title">Creative Writing & Content</div>
+          <div class="cat-desc">AI writers for blogs, stories, marketing copy and scripts</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://www.jasper.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f97316,#ea580c)">🦾</div>
+        <div class="tool-name">Jasper AI</div>
+        <div class="tool-tagline">Enterprise content platform for marketing teams. 50+ templates for ads, blogs, emails and social.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Marketing</span><span class="tool-tag">Templates</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://copy.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">✨</div>
+        <div class="tool-name">Copy.ai</div>
+        <div class="tool-tagline">AI for marketing copy — product descriptions, email campaigns, social posts and ad copy in seconds.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Copywriting</span><span class="tool-tag">Marketing</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.sudowrite.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#ec4899,#db2777)">📖</div>
+        <div class="tool-name">Sudowrite</div>
+        <div class="tool-tagline">AI writing partner built for fiction writers. Brainstorm, expand prose, write novels with AI assistance.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Fiction</span><span class="tool-tag">Novels</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://rytr.me" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">🖊️</div>
+        <div class="tool-name">Rytr</div>
+        <div class="tool-tagline">Affordable AI writing assistant — perfect for Indian freelancers and content creators. 40+ use cases.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Affordable</span><span class="tool-tag">Freelancers</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.writesonic.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a)">⚡</div>
+        <div class="tool-name">Writesonic</div>
+        <div class="tool-tagline">SEO-optimised content AI with Chatsonic — a ChatGPT alternative with real-time Google data.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">SEO</span><span class="tool-tag">Real-time</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 4. IMAGE GENERATION -->
+  <div class="category-section" id="image" data-cat="image">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🎨</span>
+        <div>
+          <div class="cat-title">Image Generation AI</div>
+          <div class="cat-desc">Create stunning images, art and visuals from text prompts</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://www.midjourney.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span><span class="badge badge-hot">🔥 Hot</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1e1b4b,#312e81)">🎭</div>
+        <div class="tool-name">Midjourney</div>
+        <div class="tool-tagline">Industry-leading image AI — stunning photorealistic and artistic images via Discord. Loved by designers worldwide.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Discord</span><span class="tool-tag">Photorealistic</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://openai.com/dall-e-3" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#10a37f,#0d8a6d)">🖼️</div>
+        <div class="tool-name">DALL·E 3</div>
+        <div class="tool-tagline">OpenAI's image generator — best prompt understanding. Integrated directly in ChatGPT Plus.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">OpenAI</span><span class="tool-tag">ChatGPT</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://stability.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">🌊</div>
+        <div class="tool-name">Stable Diffusion</div>
+        <div class="tool-tagline">Open-source image AI by Stability AI. Run locally for free or use via DreamStudio online.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Open Source</span><span class="tool-tag">Local</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#ff0000,#cc0000)">🦋</div>
+        <div class="tool-name">Adobe Firefly</div>
+        <div class="tool-tagline">Commercially safe image AI from Adobe — trained on licensed content. Integrated in Photoshop & Illustrator.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Commercial</span><span class="tool-tag">Adobe</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://ideogram.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span><span class="badge badge-new">New</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">💡</div>
+        <div class="tool-name">Ideogram</div>
+        <div class="tool-tagline">Best AI for text-in-images — logos, posters, typography. Free tier is generous. Great for Indian designers.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Typography</span><span class="tool-tag">Logos</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 5. AI SEARCH -->
+  <div class="category-section" id="search" data-cat="search">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🔎</span>
+        <div>
+          <div class="cat-title">AI-Powered Search</div>
+          <div class="cat-desc">Search engines enhanced with AI for real-time, cited answers</div>
+        </div>
+      </div>
+      <span class="cat-count">4 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://www.perplexity.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#20b2aa,#178a84)">🔍</div>
+        <div class="tool-name">Perplexity AI</div>
+        <div class="tool-tagline">The AI answer engine — real-time web search with citations. Best Google alternative for researchers.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Citations</span><span class="tool-tag">Real-time</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://you.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">🌐</div>
+        <div class="tool-name">You.com</div>
+        <div class="tool-tagline">AI search with multiple modes — chat, creative, research. Combines web results with AI generation.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Multi-mode</span><span class="tool-tag">Web</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.phind.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">⚡</div>
+        <div class="tool-name">Phind</div>
+        <div class="tool-tagline">AI search engine built for developers. Searches Stack Overflow, GitHub and docs to give code answers.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Developers</span><span class="tool-tag">Code</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://kagi.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#059669,#047857)">🦅</div>
+        <div class="tool-name">Kagi Search</div>
+        <div class="tool-tagline">Privacy-first AI search — no ads, no tracking. Premium search with AI summarization built in.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Privacy</span><span class="tool-tag">No Ads</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 6. BUSINESS AI -->
+  <div class="category-section" id="business" data-cat="business">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">💼</span>
+        <div>
+          <div class="cat-title">Business & Productivity AI</div>
+          <div class="cat-desc">AI tools for meetings, sales, HR, finance and operations</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://otter.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1a73e8,#1557b0)">🦦</div>
+        <div class="tool-name">Otter.ai</div>
+        <div class="tool-tagline">AI meeting transcription — real-time notes, summaries and action items from Zoom, Meet and Teams.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Transcription</span><span class="tool-tag">Meetings</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://notion.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#000,#333)">📋</div>
+        <div class="tool-name">Notion AI</div>
+        <div class="tool-tagline">AI built into Notion — write, summarize, brainstorm and manage projects. Loved by Indian startups.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Notes</span><span class="tool-tag">Projects</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.salesforce.com/einstein" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#00a1e0,#0070d2)">☁️</div>
+        <div class="tool-name">Salesforce Einstein</div>
+        <div class="tool-tagline">AI CRM — predicts leads, automates emails and gives sales insights. Enterprise-grade for Indian businesses.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">CRM</span><span class="tool-tag">Sales</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.microsoft.com/en-us/microsoft-365/copilot" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0078d4,#004e8c)">🪟</div>
+        <div class="tool-name">Microsoft 365 Copilot</div>
+        <div class="tool-tagline">AI in Word, Excel, PowerPoint, Teams and Outlook. Writes documents, analyses data, runs meetings.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Office</span><span class="tool-tag">Enterprise</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.zoho.com/zia" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-new">🇮🇳 Indian</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#e42527,#c01e20)">🦁</div>
+        <div class="tool-name">Zoho Zia</div>
+        <div class="tool-tagline">India's own AI assistant built into Zoho CRM and suite. Excellent for Indian SMBs — INR pricing.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Indian</span><span class="tool-tag">SMB</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 7. VIDEO AI -->
+  <div class="category-section" id="video" data-cat="video">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🎬</span>
+        <div>
+          <div class="cat-title">Video Generation & Editing AI</div>
+          <div class="cat-desc">Create, edit and enhance videos with AI</div>
+        </div>
+      </div>
+      <span class="cat-count">4 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://runwayml.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#000,#1a1a2e)">🎬</div>
+        <div class="tool-name">Runway ML</div>
+        <div class="tool-tagline">Text-to-video, video editing and visual effects AI. Hollywood-level tools accessible to everyone.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Text-to-Video</span><span class="tool-tag">VFX</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.synthesia.io" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Paid</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5)">🎭</div>
+        <div class="tool-name">Synthesia</div>
+        <div class="tool-tagline">Create AI avatar videos without a camera. Type a script, pick an avatar — perfect for training & presentations.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Avatars</span><span class="tool-tag">Training</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://pictory.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f97316,#c2410c)">🎥</div>
+        <div class="tool-name">Pictory</div>
+        <div class="tool-tagline">Turn blog posts and scripts into videos automatically. Great for Indian YouTube creators and marketers.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Blog-to-Video</span><span class="tool-tag">YouTube</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://invideo.io" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-new">🇮🇳 Indian</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#6d28d9,#5b21b6)">📹</div>
+        <div class="tool-name">InVideo AI</div>
+        <div class="tool-tagline">Indian-founded AI video maker. Prompt to video in minutes. Multi-language including Hindi. INR pricing.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">🇮🇳 India</span><span class="tool-tag">Hindi</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 8. AUDIO & VOICE -->
+  <div class="category-section" id="audio" data-cat="audio">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🎵</span>
+        <div>
+          <div class="cat-title">Audio, Voice & Music AI</div>
+          <div class="cat-desc">Clone voices, generate music and transcribe audio</div>
+        </div>
+      </div>
+      <span class="cat-count">4 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://elevenlabs.io" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f59e0b,#b45309)">🔊</div>
+        <div class="tool-name">ElevenLabs</div>
+        <div class="tool-tagline">Best AI voice cloning and text-to-speech. Ultra-realistic voices in 30+ languages including Hindi.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Voice Clone</span><span class="tool-tag">Hindi</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://suno.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-new">New</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#ec4899,#be185d)">🎵</div>
+        <div class="tool-name">Suno AI</div>
+        <div class="tool-tagline">Generate full songs with vocals from a text prompt. Bollywood, pop, rock — any genre in seconds.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Music Gen</span><span class="tool-tag">Vocals</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://openai.com/research/whisper" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#374151,#1f2937)">🎙️</div>
+        <div class="tool-name">Whisper</div>
+        <div class="tool-tagline">OpenAI's open-source speech-to-text — supports Hindi, Tamil, Bengali and 100+ languages.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Open Source</span><span class="tool-tag">Hindi</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://murf.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-new">🇮🇳 Indian</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)">🎤</div>
+        <div class="tool-name">Murf AI</div>
+        <div class="tool-tagline">Indian-founded AI voice studio. 120+ realistic voices, Hindi support. Used by 1M+ professionals.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">🇮🇳 India</span><span class="tool-tag">Hindi TTS</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 9. PRODUCTIVITY -->
+  <div class="category-section" id="productivity" data-cat="productivity">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">⚡</span>
+        <div>
+          <div class="cat-title">Productivity & Automation AI</div>
+          <div class="cat-desc">Automate workflows, manage tasks and supercharge your day</div>
+        </div>
+      </div>
+      <span class="cat-count">4 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://zapier.com/ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#ff4a00,#cc3b00)">⚡</div>
+        <div class="tool-name">Zapier AI</div>
+        <div class="tool-tagline">Automate tasks between 6,000+ apps using AI. Build workflows in plain English — no coding needed.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Automation</span><span class="tool-tag">No Code</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://mem.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#14b8a6,#0d9488)">🧠</div>
+        <div class="tool-name">Mem AI</div>
+        <div class="tool-tagline">AI-powered knowledge base that organizes your notes, docs and meetings. Second brain for professionals.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Knowledge Base</span><span class="tool-tag">Notes</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.reclaim.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">📅</div>
+        <div class="tool-name">Reclaim AI</div>
+        <div class="tool-tagline">AI calendar assistant — automatically schedules focus time, habits and meetings around your priorities.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Calendar</span><span class="tool-tag">Scheduling</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.make.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#6c2bd9,#5a23b8)">🔄</div>
+        <div class="tool-name">Make (Integromat)</div>
+        <div class="tool-tagline">Visual AI automation builder — connect apps and build complex workflows with AI-powered logic.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Visual</span><span class="tool-tag">Workflows</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 10. RESEARCH -->
+  <div class="category-section" id="research" data-cat="research">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🔬</span>
+        <div>
+          <div class="cat-title">Research & Knowledge AI</div>
+          <div class="cat-desc">Academic research, data analysis and knowledge discovery</div>
+        </div>
+      </div>
+      <span class="cat-count">3 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://www.elicit.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">🔬</div>
+        <div class="tool-name">Elicit</div>
+        <div class="tool-tagline">AI research assistant that searches academic papers, extracts key findings and synthesises literature.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Academic</span><span class="tool-tag">Papers</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://consensus.app" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0f766e,#0d5c56)">📚</div>
+        <div class="tool-name">Consensus</div>
+        <div class="tool-tagline">AI search engine for scientific research — get evidence-based answers from 200M+ academic papers.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Scientific</span><span class="tool-tag">Evidence</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.semanticscholar.org" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1d4ed8,#1e40af)">🧪</div>
+        <div class="tool-name">Semantic Scholar</div>
+        <div class="tool-tagline">Free AI-powered academic search by Allen Institute. 200M+ papers with AI-generated summaries.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Free</span><span class="tool-tag">200M Papers</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 11. AVATAR & COMPANION -->
+  <div class="category-section" id="avatar" data-cat="avatar">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🧑</span>
+        <div>
+          <div class="cat-title">Avatar, Companion & Roleplay AI</div>
+          <div class="cat-desc">AI companions, character chat and personalised AI personas</div>
+        </div>
+      </div>
+      <span class="cat-count">4 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://character.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#000,#1a1a2e)">⭐</div>
+        <div class="tool-name">Character.AI</div>
+        <div class="tool-tagline">Chat with AI characters — celebrities, historical figures or custom personas. Massive in India with 20M+ users.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Roleplay</span><span class="tool-tag">Characters</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.replika.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">💜</div>
+        <div class="tool-name">Replika</div>
+        <div class="tool-tagline">Personal AI companion for emotional support, journaling and friendship. Learns your personality over time.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Companion</span><span class="tool-tag">Emotional</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://www.heypi.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🥧</div>
+        <div class="tool-name">Pi by Inflection</div>
+        <div class="tool-tagline">Personal AI with emotional intelligence — supportive, curious and patient. Great for daily conversations.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Empathetic</span><span class="tool-tag">Daily Use</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://janitor.ai" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-freemium">Freemium</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#ec4899,#db2777)">🎭</div>
+        <div class="tool-name">Janitor AI</div>
+        <div class="tool-tagline">Custom AI character creation and roleplay. Build and share your own AI characters with personality.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Custom AI</span><span class="tool-tag">Roleplay</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 12. DEVELOPER TOOLS -->
+  <div class="category-section" id="developer" data-cat="developer">
+    <div class="cat-header">
+      <div class="cat-title-wrap">
+        <span class="cat-emoji">🛠</span>
+        <div>
+          <div class="cat-title">AI APIs & Developer Platforms</div>
+          <div class="cat-desc">Build AI apps — APIs, model hosting and developer infrastructure</div>
+        </div>
+      </div>
+      <span class="cat-count">5 tools</span>
+    </div>
+    <div class="tools-grid">
+
+      <a class="tool-card featured" href="https://platform.openai.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Pay-as-go</span><span class="badge badge-hot">🔥</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#10a37f,#0d8a6d)">⚡</div>
+        <div class="tool-name">OpenAI API</div>
+        <div class="tool-tagline">GPT-4o, DALL·E and Whisper APIs. The industry standard for building AI products and services.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">GPT-4o</span><span class="tool-tag">REST API</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://console.anthropic.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-paid">Pay-as-go</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#cc785c,#b85c3a)">🌿</div>
+        <div class="tool-name">Anthropic API</div>
+        <div class="tool-tagline">Claude API for developers — 200K context window, best-in-class for document processing and reasoning.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">200K Context</span><span class="tool-tag">Claude</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://huggingface.co" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🤗</div>
+        <div class="tool-name">Hugging Face</div>
+        <div class="tool-tagline">The GitHub of AI — 500K+ models, datasets and spaces. Host and deploy open-source models for free.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Open Source</span><span class="tool-tag">500K Models</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://groq.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span><span class="badge badge-new">Fast</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#f97316,#ea580c)">⚡</div>
+        <div class="tool-name">Groq</div>
+        <div class="tool-tagline">World's fastest AI inference — run Llama, Mixtral and Gemma at 500+ tokens/sec. Free tier available.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Fastest</span><span class="tool-tag">Llama</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="https://ollama.com" target="_blank" rel="noopener">
+        <div class="card-badges"><span class="badge badge-free">Free</span></div>
+        <div class="tool-icon" style="background:linear-gradient(135deg,#374151,#1f2937)">🦙</div>
+        <div class="tool-name">Ollama</div>
+        <div class="tool-tagline">Run LLMs locally on your laptop — Llama 3, Mistral, Phi-3. No internet, full privacy, completely free.</div>
+        <div class="tool-footer">
+          <div class="tool-tags"><span class="tool-tag">Local</span><span class="tool-tag">Privacy</span></div>
+          <div class="tool-arrow">↗</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── PREMIUM / PRICING SECTION ───────────────────────────── -->
+  <div class="premium-section" id="pricing">
+    <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.25);border-radius:100px;padding:0.3rem 1rem;margin-bottom:1.5rem;">
+      <span style="color:var(--gold);font-size:0.75rem;font-family:'DM Mono',monospace;letter-spacing:0.1em;">⭐ MONETISE WITH AI UNIVERSE</span>
+    </div>
+    <h2>List Your AI Tool. Grow Your Users.</h2>
+    <p>Reach 50,000+ Indian developers, startup founders, content creators and professionals who visit AI Universe every month to discover their next favourite AI tool.</p>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">₹0<sub>/mo</sub></div>
+        <div class="price-period">Free listing forever</div>
+        <ul class="price-features">
+          <li>Basic listing in directory</li>
+          <li>Category placement</li>
+          <li>Direct link to your tool</li>
+          <li>Mobile responsive card</li>
+        </ul>
+        <button class="price-btn price-btn-outline" style="border:1px solid var(--border)">Submit Free Tool</button>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="price-tier">Featured</div>
+        <div class="price-amount">₹2,999<sub>/mo</sub></div>
+        <div class="price-period">~$36 USD · Cancel anytime</div>
+        <ul class="price-features">
+          <li>Top of category placement</li>
+          <li>"Featured" gold badge</li>
+          <li>Homepage spotlight rotation</li>
+          <li>Newsletter mention (25K subscribers)</li>
+          <li>Analytics dashboard</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="price-btn price-btn-primary">Get Featured →</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Pro Sponsor</div>
+        <div class="price-amount">₹9,999<sub>/mo</sub></div>
+        <div class="price-period">~$120 USD · Full brand visibility</div>
+        <ul class="price-features">
+          <li>Everything in Featured</li>
+          <li>Category banner ad</li>
+          <li>Hero section promotion</li>
+          <li>Social media posts (3/mo)</li>
+          <li>Dedicated blog post review</li>
+          <li>API integration badge</li>
+          <li>Custom landing page</li>
+        </ul>
+        <button class="price-btn price-btn-outline" style="border:1px solid var(--accent);color:var(--accent)">Contact Sales</button>
+      </div>
+
+    </div>
+
+    <p style="margin-top:2rem;font-size:0.8rem;color:var(--muted);">
+      💳 Pay via Razorpay, UPI, Net Banking, Credit/Debit Card &nbsp;·&nbsp; GST invoice provided &nbsp;·&nbsp; ✉️ ads@aiuniverse.in
+    </p>
+  </div>
+
+  <!-- INDIAN HOSTING INFO BOX -->
+  <div style="background:linear-gradient(135deg,rgba(255,153,51,0.06),rgba(19,136,8,0.06));border:1px solid rgba(255,153,51,0.15);border-radius:16px;padding:2rem;margin:2rem 0;display:flex;gap:2rem;align-items:center;">
+    <div style="font-size:3rem;flex-shrink:0;">🇮🇳</div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;color:var(--light);margin-bottom:0.5rem;">Proudly Hosted in India</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">AI Universe is hosted on <strong style="color:var(--text)">AWS Mumbai (ap-south-1)</strong> for ultra-low latency across India. Data stays in India — compliant with IT Act and DPDP Act 2023. CDN via Cloudflare India PoPs for blazing fast load times across Tier 1 and Tier 2 cities.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-brand" style="margin-bottom:0.75rem;">
+        <div class="nav-logo-icon">🤖</div>
+        <span class="nav-logo-text">AI<span>Universe</span></span>
+      </div>
+      <p>India's most comprehensive AI tools directory — curated, categorized and updated daily for developers, founders and professionals.</p>
+      <p style="margin-top:0.75rem;font-size:0.75rem;color:var(--muted);">Made with ❤️ in India 🇮🇳</p>
+    </div>
+    <div class="footer-col">
+      <h4>Directory</h4>
+      <a href="#general">General Chat AI</a>
+      <a href="#coding">Coding AI</a>
+      <a href="#creative">Creative Writing</a>
+      <a href="#image">Image Generation</a>
+      <a href="#search">AI Search</a>
+    </div>
+    <div class="footer-col">
+      <h4>More Tools</h4>
+      <a href="#business">Business AI</a>
+      <a href="#video">Video AI</a>
+      <a href="#audio">Audio & Voice</a>
+      <a href="#research">Research AI</a>
+      <a href="#developer">Developer APIs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Advertise</h4>
+      <a href="#pricing">List Your Tool</a>
+      <a href="#pricing">Featured Placement</a>
+      <a href="#pricing">Sponsorships</a>
+      <a href="mailto:ads@aiuniverse.in">ads@aiuniverse.in</a>
+      <a href="mailto:hello@aiuniverse.in">hello@aiuniverse.in</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AI Universe · All rights reserved · CIN: U72900KA2025</span>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Counter animation ────────────────────────────────────────
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const duration = 1500;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start) + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+window.addEventListener('load', () => {
+  animateCounter(document.getElementById('counter-tools'), 58, '+');
+  animateCounter(document.getElementById('counter-free'), 32, '+');
+});
+
+// ── Search filter ────────────────────────────────────────────
+function filterTools(query) {
+  query = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.tool-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const show = !query || text.includes(query);
+    card.closest('.tool-card').style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  const countEl = document.getElementById('searchCount');
+  countEl.textContent = query ? `${visible} results` : '';
+
+  // Show/hide category sections based on results
+  document.querySelectorAll('.category-section').forEach(sec => {
+    const visibleCards = sec.querySelectorAll('.tool-card:not([style*="display: none"])');
+    sec.style.display = visibleCards.length === 0 && query ? 'none' : '';
+  });
+}
+
+// ── Category filter ──────────────────────────────────────────
+function filterCat(cat, btn) {
+  // Update active pill
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Reset search
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchCount').textContent = '';
+  document.querySelectorAll('.tool-card').forEach(c => c.style.display = '');
+
+  if (cat === 'all') {
+    document.querySelectorAll('.category-section').forEach(s => s.style.display = '');
+    return;
+  }
+  document.querySelectorAll('.category-section').forEach(s => {
+    s.style.display = s.dataset.cat === cat ? '' : 'none';
+  });
+  // Scroll to section
+  const target = document.getElementById(cat);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Back to top ──────────────────────────────────────────────
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── Scroll reveal for category sections ─────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.category-section').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// ── Active nav link on scroll ────────────────────────────────
+const sections = document.querySelectorAll('.category-section');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+  });
+});
+</script>
+
+</body>
+</html>
